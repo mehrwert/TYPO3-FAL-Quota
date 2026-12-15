@@ -7,12 +7,13 @@ if (PHP_SAPI !== 'cli') {
 // Exclude some directories that are excluded by Git anyway to speed up the sniffing
 $finder = PhpCsFixer\Finder::create()
     ->exclude('.Build')
+    ->exclude('.ddev')
+    ->exclude('.github')
     ->exclude('build')
-    ->exclude('Documentation')
     ->exclude('config')
+    ->exclude('Documentation')
+    ->exclude('Resources')
     ->exclude('var')
-    ->notName('rector.php')
-    ->notName('fractor.php')
     ->in(__DIR__ . '/../');
 
 // Return a Code Sniffing configuration using
