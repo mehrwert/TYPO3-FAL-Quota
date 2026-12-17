@@ -10,12 +10,13 @@ parameters:
   tmpDir: ../var/cache/
 
   paths:
-    - ../Classes
-    - ../Configuration
+    - ..
 
   excludePaths:
-    - ../.Build
+    - ../.Build (?)
+    - ../.ddev (?)
+    - ../.github (?)
+    - ../config (?)
+    - ../Documentation
     - ../Resources
-
-  ignoreErrors:
-    - '#Variable \$_EXTKEY might not be defined\.#'
+    - ../var (?)
