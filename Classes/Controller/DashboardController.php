@@ -7,6 +7,7 @@ namespace Mehrwert\FalQuota\Controller;
 use Mehrwert\FalQuota\Utility\QuotaUtility;
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Backend\Attribute\AsController;
+use TYPO3\CMS\Backend\Template\Components\ComponentFactory;
 use TYPO3\CMS\Backend\Template\ModuleTemplateFactory;
 use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Core\Page\PageRenderer;
@@ -19,7 +20,8 @@ class DashboardController extends ActionController
     public function __construct(
         private readonly ModuleTemplateFactory $moduleTemplateFactory,
         private readonly PageRenderer $pageRenderer,
-        private readonly StorageRepository $storageRepository
+        private readonly StorageRepository $storageRepository,
+        private readonly ComponentFactory $componentFactory
     ) {}
 
     public function indexAction(): ResponseInterface
@@ -44,13 +46,13 @@ class DashboardController extends ActionController
             ->create($this->request);
         $moduleTemplate
             ->getDocHeaderComponent()
-            ->setMetaInformation([]);
+            ->setPageBreadcrumb([]);
 
         $buttonBar = $moduleTemplate
             ->getDocHeaderComponent()
             ->getButtonBar();
-        $shortcutButton = $buttonBar
-            ->makeShortcutButton()
+        $shortcutButton = $this->componentFactory
+            ->createShortcutButton()
             ->setRouteIdentifier('file_FalQuotaDashboard')
             ->setDisplayName('LLL:EXT:fal_quota/Resources/Private/Language/locallang_mod.xlf:mlang_tabs_tab');
         $buttonBar

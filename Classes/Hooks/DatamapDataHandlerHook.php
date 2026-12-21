@@ -53,7 +53,7 @@ readonly class DatamapDataHandlerHook
         $softQuota = (int)$storage['soft_quota'] * (1024 ** 2);
 
         if ($hardLimit > 0 && $hardLimit < $softQuota) {
-            $label = $this->languageService->sL('LLL:EXT:fal_quota/Resources/Private/Language/locallang_tce_hook_messages.xlf:' . 'quotaSettingMismatch');
+            $label = $this->languageService->sL('fal_quota.tce_hook_messages:' . 'quotaSettingMismatch');
             $message = vsprintf(
                 $label,
                 [
@@ -69,7 +69,7 @@ readonly class DatamapDataHandlerHook
             // Check settings if available size is not -1
             if ($availableSize >= 0) {
                 if ($hardLimit > $availableSize || $softQuota > $availableSize) {
-                    $label = $this->languageService->sL('LLL:EXT:fal_quota/Resources/Private/Language/locallang_tce_hook_messages.xlf:' . 'diskspaceWarning');
+                    $label = $this->languageService->sL('fal_quota.tce_hook_messages:' . 'diskspaceWarning');
                     $message = vsprintf(
                         $label,
                         [

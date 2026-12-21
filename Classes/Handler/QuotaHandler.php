@@ -226,7 +226,7 @@ class QuotaHandler
      */
     protected function getLocalizedMessage(string $localizationKey, array $replaceMarkers = []): string
     {
-        $label = $this->getLanguageService()->sL('LLL:EXT:fal_quota/Resources/Private/Language/locallang_resource_storage_messages.xlf:' . $localizationKey);
+        $label = $this->getLanguageService()->sL('fal_quota.resource_storage_messages:' . $localizationKey);
 
         return vsprintf($label, $replaceMarkers);
     }

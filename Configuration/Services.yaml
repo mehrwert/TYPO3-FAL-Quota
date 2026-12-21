@@ -9,6 +9,7 @@ services:
     public: true
 
   Mehrwert\FalQuota\Command\NotifyCommand:
+    public: true
     tags:
       - name: 'console.command'
         command: 'fal_quota:quota:notify'
@@ -17,6 +18,7 @@ services:
         schedulable: true
 
   Mehrwert\FalQuota\Command\UpdateCommand:
+    public: true
     tags:
       - name: 'console.command'
         command: 'fal_quota:usage:update'
